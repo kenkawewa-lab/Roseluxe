@@ -1,0 +1,19 @@
+{
+  "name": "roseluxe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Roseluxe Collection online store for clothes and shoes",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.0.2"
+  }
+}
