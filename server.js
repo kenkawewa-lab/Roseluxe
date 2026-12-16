@@ -1,0 +1,170 @@
+const path = require('path');
+const fs = require('fs');
+const crypto = require('crypto');
+const express = require('express');
+const config = require('./lib/config');
+const views = require('./lib/views');
+const { OrderStore, STATUSES } = require('./lib/orders');
+const cart = require('./lib/cart');
+
+function loadCatalog() {
+  const list = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'products.json'), 'utf8'));
+  return new Map(list.map((p) => [p.id, p]));
+}
+
+function createApp({
+  dataDir = process.env.DATA_DIR || path.join(__dirname, 'storage'),
+  adminPassword = process.env.ADMIN_PASSWORD,
+} = {}) {
+  const catalog = loadCatalog();
+  const products = [...catalog.values()];
+  const orders = new OrderStore(dataDir);
+  const app = express();
+
+  app.disable('x-powered-by');
+  app.use(express.urlencoded({ extended: false, limit: '50kb' }));
+  app.use(express.static(path.join(__dirname, 'public')));
+
+  // Every shop page shows the cart count in the header.
+  app.use((req, res, next) => {
+    req.cart = cart.priceCart(cart.readCart(req), catalog);
+    res.locals.ctx = { cartCount: req.cart.count };
+    next();
+  });
+
+  // ---------- Catalog ----------
+  app.get('/', (req, res) => res.send(views.home(products.filter((p) => p.featured), res.locals.ctx)));
+
+  app.get(['/shop', '/shop/:category'], (req, res, next) => {
+    const category = req.params.category;
+    if (category && !config.categories[category]) return next();
+    let list = products.filter((p) => !category || p.category === category);
+    const types = [...new Set(list.map((p) => p.type))];
+    const type = types.includes(req.query.type) ? req.query.type : '';
+    if (type) list = list.filter((p) => p.type === type);
+    const sort = ['price-asc', 'price-desc'].includes(req.query.sort) ? req.query.sort : '';
+    if (sort) list = [...list].sort((a, b) => (sort === 'price-asc' ? a.price - b.price : b.price - a.price));
+    res.send(views.shop({ products: list, category, types, type, sort }, res.locals.ctx));
+  });
+
+  app.get('/product/:id', (req, res, next) => {
+    const p = catalog.get(req.params.id);
+    if (!p) return next();
+    res.send(views.product(p, {}, res.locals.ctx));
+  });
+
+  // ---------- Cart ----------
+  app.get('/cart', (req, res) => res.send(views.cartPage(req.cart, res.locals.ctx)));
+
+  app.post('/cart/add', (req, res, next) => {
+    const p = catalog.get(String(req.body.productId || ''));
+    if (!p) return next();
+    const size = String(req.body.size || '');
+    if (!p.sizes.includes(size)) {
+      return res.status(400).send(views.product(p, { error: 'Please choose a size.' }, res.locals.ctx));
+    }
+    const qty = Math.max(1, Math.min(cart.MAX_QTY, Math.floor(Number(req.body.qty)) || 1));
+    cart.writeCart(res, cart.addLine(toLines(req.cart), p.id, size, qty));
+    res.redirect(303, '/cart');
+  });
+
+  app.post('/cart/update', (req, res) => {
+    const lines = toLines(req.cart);
+    const i = Number(req.body.line);
+    const qty = Math.floor(Number(req.body.qty));
+    if (Number.isInteger(i) && lines[i] && Number.isFinite(qty)) {
+      if (qty <= 0) lines.splice(i, 1);
+      else lines[i][2] = Math.min(cart.MAX_QTY, qty);
+    }
+    cart.writeCart(res, lines);
+    res.redirect(303, '/cart');
+  });
+
+  // ---------- Checkout and orders ----------
+  app.get('/checkout', (req, res) => {
+    if (!req.cart.items.length) return res.redirect('/cart');
+    res.send(views.checkout(req.cart, {}, res.locals.ctx));
+  });
+
+  app.post('/checkout', (req, res) => {
+    if (!req.cart.items.length) return res.redirect(303, '/cart');
+    const keys = ['name', 'email', 'phone', 'address', 'city', 'region', 'postcode', 'country', 'notes'];
+    const v = Object.fromEntries(keys.map((k) => [k, String(req.body[k] || '').trim().slice(0, k === 'notes' ? 1000 : 200)]));
+    const errors = [];
+    if (!v.name) errors.push('Please enter your name.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) errors.push('Please enter a valid email.');
+    if (!v.phone) errors.push('Please enter a phone number.');
+    if (!v.address || !v.city || !v.country) errors.push('Please enter your full delivery address.');
+    if (errors.length) return res.status(400).send(views.checkout(req.cart, { errors, values: v }, res.locals.ctx));
+
+    const { notes, ...customer } = v;
+    const c = req.cart;
+    const order = orders.create({
+      customer,
+      notes,
+      items: c.items.map((i) => ({ productId: i.product.id, name: i.product.name, size: i.size, qty: i.qty, price: i.product.price, lineTotal: i.lineTotal })),
+      subtotal: c.subtotal,
+      shipping: c.shipping,
+      total: c.total,
+      currency: config.currency,
+    });
+    cart.clearCart(res);
+    res.redirect(303, `/order/${encodeURIComponent(order.id)}?token=${order.token}`);
+  });
+
+  // Customer's private link to their order.
+  app.get('/order/:id', (req, res, next) => {
+    const o = orders.get(req.params.id);
+    if (!o || !safeEqual(String(req.query.token || ''), o.token)) return next();
+    res.send(views.orderConfirmation(o, { cartCount: req.cart.count }));
+  });
+
+  // ---------- Admin ----------
+  const admin = express.Router();
+  admin.use(requireAdmin(adminPassword));
+  admin.get('/', (req, res) => res.redirect('/admin/orders'));
+  admin.get('/orders', (req, res) => {
+    const filter = STATUSES[req.query.status] ? req.query.status : 'all';
+    res.send(views.adminOrders(orders.all().filter((o) => filter === 'all' || o.status === filter), filter));
+  });
+  admin.get('/orders/:id', (req, res, next) => {
+    const o = orders.get(req.params.id);
+    if (!o) return next();
+    res.send(views.adminOrder(o, { saved: req.query.saved === '1' }));
+  });
+  admin.post('/orders/:id/status', (req, res, next) => {
+    const o = orders.setStatus(req.params.id, String(req.body.status || ''));
+    if (!o) return next();
+    res.redirect(303, `/admin/orders/${encodeURIComponent(o.id)}?saved=1`);
+  });
+  app.use('/admin', admin);
+
+  app.use((req, res) => res.status(404).send(views.notFound(res.locals.ctx)));
+  return app;
+}
+
+const toLines = (priced) => priced.items.map((i) => [i.product.id, i.size, i.qty]);
+
+function safeEqual(a, b) {
+  const x = Buffer.from(a);
+  const y = Buffer.from(b);
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+}
+
+// HTTP basic auth: any username, password from ADMIN_PASSWORD.
+function requireAdmin(password) {
+  return (req, res, next) => {
+    if (!password) return res.status(503).send('Set ADMIN_PASSWORD to use the admin pages.');
+    const [scheme, encoded] = (req.headers.authorization || '').split(' ');
+    const given = scheme === 'Basic' && encoded ? Buffer.from(encoded, 'base64').toString().split(':').slice(1).join(':') : '';
+    if (safeEqual(given, password)) return next();
+    res.set('WWW-Authenticate', 'Basic realm="Roseluxe admin"').status(401).send('Login required.');
+  };
+}
+
+if (require.main === module) {
+  const port = process.env.PORT || 3000;
+  createApp().listen(port, () => console.log(`Roseluxe running at http://localhost:${port}`));
+}
+
+module.exports = { createApp };
