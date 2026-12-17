@@ -16,7 +16,7 @@ Products are in `data/products.json`. Each has an `id`, `name`, `category` (`clo
 
 ## Settings
 
-Environment variables: `ADMIN_PASSWORD` (required for admin), `PORT` (default 3000), `CURRENCY` (default `USD`), `LOCALE` (default `en-US`), `SHIPPING_FEE` (default 8), `FREE_SHIPPING_OVER` (default 150), `DATA_DIR` (where orders are saved, default `storage/`).
+Environment variables: `ADMIN_PASSWORD` (required for admin), `PORT` (default 3000), `CURRENCY` (default `USD`), `LOCALE` (default `en-US`), `SHIPPING_FEE` (default 8), `FREE_SHIPPING_OVER` (default 150), `DATA_DIR` (where orders are saved when not using Vercel Blob, default `storage/`), `BLOB_READ_WRITE_TOKEN` (set automatically on Vercel when a Blob store is connected; orders are then saved there).
 
 ## Run it
 
@@ -27,7 +27,13 @@ ADMIN_PASSWORD=choose-a-password npm start
 
 Open http://localhost:3000. The admin pages ask for a login: any username, and the password from `ADMIN_PASSWORD`.
 
-Orders are saved in `storage/orders.json`. Back up that folder. Hosting needs a server with a persistent disk (for example a small VPS, or Render or Railway with a volume).
+Locally, orders are saved in `storage/orders.json`.
+
+## Hosting on Vercel
+
+The project is linked to Vercel and deploys on every push. Vercel has no lasting disk, so orders are kept in a private Vercel Blob store connected to the project (file `orders/orders.json`). In the Vercel project settings, set `ADMIN_PASSWORD` under Environment Variables, then redeploy.
+
+On a server with a persistent disk (a VPS, or Render or Railway with a volume), leave `BLOB_READ_WRITE_TOKEN` unset and orders go to `DATA_DIR` as above.
 
 ## Tests
 

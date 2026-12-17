@@ -4,7 +4,7 @@ const crypto = require('crypto');
 const express = require('express');
 const config = require('./lib/config');
 const views = require('./lib/views');
-const { OrderStore, STATUSES } = require('./lib/orders');
+const { OrderStore, FileBackend, defaultBackend, STATUSES } = require('./lib/orders');
 const cart = require('./lib/cart');
 
 function loadCatalog() {
@@ -13,12 +13,14 @@ function loadCatalog() {
 }
 
 function createApp({
-  dataDir = process.env.DATA_DIR || path.join(__dirname, 'storage'),
+  dataDir,
   adminPassword = process.env.ADMIN_PASSWORD,
 } = {}) {
   const catalog = loadCatalog();
   const products = [...catalog.values()];
-  const orders = new OrderStore(dataDir);
+  const orders = new OrderStore(
+    dataDir ? new FileBackend(dataDir) : defaultBackend(process.env.DATA_DIR || path.join(__dirname, 'storage'))
+  );
   const app = express();
 
   app.disable('x-powered-by');
@@ -86,7 +88,7 @@ function createApp({
     res.send(views.checkout(req.cart, {}, res.locals.ctx));
   });
 
-  app.post('/checkout', (req, res) => {
+  app.post('/checkout', wrap(async (req, res) => {
     if (!req.cart.items.length) return res.redirect(303, '/cart');
     const keys = ['name', 'email', 'phone', 'address', 'city', 'region', 'postcode', 'country', 'notes'];
     const v = Object.fromEntries(keys.map((k) => [k, String(req.body[k] || '').trim().slice(0, k === 'notes' ? 1000 : 200)]));
@@ -99,7 +101,7 @@ function createApp({
 
     const { notes, ...customer } = v;
     const c = req.cart;
-    const order = orders.create({
+    const order = await orders.create({
       customer,
       notes,
       items: c.items.map((i) => ({ productId: i.product.id, name: i.product.name, size: i.size, qty: i.qty, price: i.product.price, lineTotal: i.lineTotal })),
@@ -110,38 +112,42 @@ function createApp({
     });
     cart.clearCart(res);
     res.redirect(303, `/order/${encodeURIComponent(order.id)}?token=${order.token}`);
-  });
+  }));
 
   // Customer's private link to their order.
-  app.get('/order/:id', (req, res, next) => {
-    const o = orders.get(req.params.id);
+  app.get('/order/:id', wrap(async (req, res, next) => {
+    const o = await orders.get(req.params.id);
     if (!o || !safeEqual(String(req.query.token || ''), o.token)) return next();
     res.send(views.orderConfirmation(o, { cartCount: req.cart.count }));
-  });
+  }));
 
   // ---------- Admin ----------
   const admin = express.Router();
   admin.use(requireAdmin(adminPassword));
   admin.get('/', (req, res) => res.redirect('/admin/orders'));
-  admin.get('/orders', (req, res) => {
+  admin.get('/orders', wrap(async (req, res) => {
     const filter = STATUSES[req.query.status] ? req.query.status : 'all';
-    res.send(views.adminOrders(orders.all().filter((o) => filter === 'all' || o.status === filter), filter));
-  });
-  admin.get('/orders/:id', (req, res, next) => {
-    const o = orders.get(req.params.id);
+    const list = await orders.all();
+    res.send(views.adminOrders(list.filter((o) => filter === 'all' || o.status === filter), filter));
+  }));
+  admin.get('/orders/:id', wrap(async (req, res, next) => {
+    const o = await orders.get(req.params.id);
     if (!o) return next();
     res.send(views.adminOrder(o, { saved: req.query.saved === '1' }));
-  });
-  admin.post('/orders/:id/status', (req, res, next) => {
-    const o = orders.setStatus(req.params.id, String(req.body.status || ''));
+  }));
+  admin.post('/orders/:id/status', wrap(async (req, res, next) => {
+    const o = await orders.setStatus(req.params.id, String(req.body.status || ''));
     if (!o) return next();
     res.redirect(303, `/admin/orders/${encodeURIComponent(o.id)}?saved=1`);
-  });
+  }));
   app.use('/admin', admin);
 
   app.use((req, res) => res.status(404).send(views.notFound(res.locals.ctx)));
   return app;
 }
+
+// Express 4 does not catch errors from async handlers; pass them on.
+const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
 const toLines = (priced) => priced.items.map((i) => [i.product.id, i.size, i.qty]);
 
@@ -162,9 +168,13 @@ function requireAdmin(password) {
   };
 }
 
+const app = createApp();
+
 if (require.main === module) {
   const port = process.env.PORT || 3000;
-  createApp().listen(port, () => console.log(`Roseluxe running at http://localhost:${port}`));
+  app.listen(port, () => console.log(`Roseluxe running at http://localhost:${port}`));
 }
 
-module.exports = { createApp };
+// Vercel runs the exported app; tests build their own with createApp.
+module.exports = app;
+module.exports.createApp = createApp;
