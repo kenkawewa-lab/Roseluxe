@@ -1,0 +1,86 @@
+[
+  {
+    "id": "satin-wrap-dress",
+    "name": "Satin Wrap Dress",
+    "category": "clothes",
+    "type": "Dresses",
+    "price": 89.0,
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "description": "A fluid satin wrap dress with a tie waist and soft flutter sleeves. Made for evenings out.",
+    "image": "",
+    "featured": true
+  },
+  {
+    "id": "linen-summer-shirt",
+    "name": "Linen Summer Shirt",
+    "category": "clothes",
+    "type": "Tops",
+    "price": 45.0,
+    "sizes": ["S", "M", "L", "XL"],
+    "description": "Breathable pure linen with a relaxed fit and mother-of-pearl buttons.",
+    "image": ""
+  },
+  {
+    "id": "tailored-trousers",
+    "name": "High-Waist Tailored Trousers",
+    "category": "clothes",
+    "type": "Bottoms",
+    "price": 65.0,
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "description": "Sharp pleated trousers with a high waist and wide leg.",
+    "image": "",
+    "featured": true
+  },
+  {
+    "id": "knit-cardigan",
+    "name": "Soft Knit Cardigan",
+    "category": "clothes",
+    "type": "Knitwear",
+    "price": 58.0,
+    "sizes": ["S", "M", "L"],
+    "description": "A cosy ribbed cardigan to layer over everything.",
+    "image": ""
+  },
+  {
+    "id": "leather-ankle-boots",
+    "name": "Leather Ankle Boots",
+    "category": "shoes",
+    "type": "Boots",
+    "price": 120.0,
+    "sizes": ["36", "37", "38", "39", "40", "41"],
+    "description": "Genuine leather ankle boots with a stacked block heel and side zip.",
+    "image": "",
+    "featured": true
+  },
+  {
+    "id": "strappy-block-heels",
+    "name": "Strappy Block Heels",
+    "category": "shoes",
+    "type": "Heels",
+    "price": 75.0,
+    "sizes": ["36", "37", "38", "39", "40"],
+    "description": "Elegant strappy sandals on a comfortable block heel.",
+    "image": ""
+  },
+  {
+    "id": "classic-white-sneakers",
+    "name": "Classic White Sneakers",
+    "category": "shoes",
+    "type": "Sneakers",
+    "price": 60.0,
+    "sizes": ["36", "37", "38", "39", "40", "41", "42", "43", "44"],
+    "description": "Clean minimal sneakers that go with everything.",
+    "image": "",
+    "featured": true
+  },
+  {
+    "id": "suede-loafers",
+    "name": "Suede Loafers",
+    "category": "shoes",
+    "type": "Flats",
+    "price": 82.0,
+    "sizes": ["38", "39", "40", "41", "42", "43", "44"],
+    "description": "Soft suede penny loafers with a cushioned insole.",
+    "image": ""
+  }
+]
