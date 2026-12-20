@@ -1,0 +1,97 @@
+[
+  {
+    "id": "pickup",
+    "name": "Pick up from our store: Business Plaza, 3rd Floor, B301",
+    "price": 0
+  },
+  {
+    "id": "cbd",
+    "name": "CBD",
+    "price": 100
+  },
+  {
+    "id": "nairobi-hospital",
+    "name": "Nairobi Hospital, Hurlingham",
+    "price": 250
+  },
+  {
+    "id": "ngara",
+    "name": "Ngara, Desai Rd, Nyayo Stadium, Bunyala Rd, City Stadium",
+    "price": 250
+  },
+  {
+    "id": "mtaani",
+    "name": "Pickup Mtaani agent, Supermetro",
+    "price": 250
+  },
+  {
+    "id": "muthaiga-sqr",
+    "name": "Muthaiga Sqr, Survey, Drive-Inn, Allsops, Pangani, Kariakor, Chiromo, Statehouse Rd, Upperhill, KNH, Community, City Stadium",
+    "price": 300
+  },
+  {
+    "id": "eastleigh",
+    "name": "Baba Dogo, Pumwani, Eastleigh, Huruma, Mathare, Westlands, ABC Place, Kenyatta Market, Kilimani, Kileleshwa, Adams Arcade",
+    "price": 350
+  },
+  {
+    "id": "jamhuri",
+    "name": "Jamhuri Estate, Woodley Estate, Shauri Moyo, Makadara, DCI Kiambu Rd, Parklands, MP Shah, Highridge, Oshwal, Ojijo Rd",
+    "price": 350
+  },
+  {
+    "id": "kasarani",
+    "name": "Kasarani Santon, Mwiki, Galleria, Sameer, GM (General Motors), Cabanas, Imara Daima, Southfield Mall, Lucky Summer",
+    "price": 350
+  },
+  {
+    "id": "langata",
+    "name": "Langata, South B/C, Nairobi West, Capital Centre, Bellevue, Nextgen Mall, Airtel, Ole Sereni",
+    "price": 350
+  },
+  {
+    "id": "bahati",
+    "name": "Bahati, Industrial Area, Muthaiga North, Fourways, Mpaka Rd, Ridgeways",
+    "price": 400
+  },
+  {
+    "id": "kariobangi",
+    "name": "Kariobangi, Donholm, Buruburu, Fedha, Savannah, Umoja 1/2, Mutindwa, Kangemi, Mountain View, Lavington, Kibra, Dagoretti",
+    "price": 400
+  },
+  {
+    "id": "outside-nairobi",
+    "name": "Outside Nairobi but within Kenya, e.g. Kisumu, Mombasa, Kitale, Nakuru, Laikipia",
+    "price": 400
+  },
+  {
+    "id": "roasters",
+    "name": "Roasters, Mountain Mall, Garden City, TRM, Lumumba Drive, T-Mall, Madaraka, Strathmore, Mbagathi, Wilson, Highrise",
+    "price": 400
+  },
+  {
+    "id": "loresho",
+    "name": "Loresho, General Mathenge, Kitisuru, Spring Valley, Peponi Rd, Lower Kabete, Thigiri Ridge, Kawangware, Wanyee",
+    "price": 450
+  },
+  {
+    "id": "mirema",
+    "name": "Mirema, Zimmerman, Kahawa West, Kahawa Wendani, Kahawa Sukari, Clayworks, Githurai, Airport Rd, Komarock, Embakasi, Nyayo Estate",
+    "price": 500
+  },
+  {
+    "id": "thindigua",
+    "name": "Thindigua, Gigiri, Village Market, Runda, Rwaka, Nyari Estate",
+    "price": 500
+  },
+  {
+    "id": "mlolongo",
+    "name": "Mlolongo, Syokimau, JKIA, Kirigiti, Kamiti Rd Saika, Uthiru, Edenville, Muchatha",
+    "price": 600
+  },
+  {
+    "id": "karen",
+    "name": "Karen, Ruiru, Kenyatta Rd, Mihango, Juja, Ruai, Utawala",
+    "price": 700
+  }
+]

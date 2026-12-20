@@ -18,6 +18,7 @@ function createApp({
 } = {}) {
   const catalog = loadCatalog();
   const products = [...catalog.values()];
+  const shippingMethods = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'shipping.json'), 'utf8'));
   const orders = new OrderStore(
     dataDir ? new FileBackend(dataDir) : defaultBackend(process.env.DATA_DIR || path.join(__dirname, 'storage'))
   );
@@ -85,28 +86,32 @@ function createApp({
   // ---------- Checkout and orders ----------
   app.get('/checkout', (req, res) => {
     if (!req.cart.items.length) return res.redirect('/cart');
-    res.send(views.checkout(req.cart, {}, res.locals.ctx));
+    res.send(views.checkout(req.cart, { methods: shippingMethods }, res.locals.ctx));
   });
 
   app.post('/checkout', wrap(async (req, res) => {
     if (!req.cart.items.length) return res.redirect(303, '/cart');
-    const keys = ['name', 'email', 'phone', 'address', 'city', 'region', 'postcode', 'country', 'notes'];
+    const keys = ['name', 'email', 'phone', 'shipping', 'address', 'city', 'notes'];
     const v = Object.fromEntries(keys.map((k) => [k, String(req.body[k] || '').trim().slice(0, k === 'notes' ? 1000 : 200)]));
     const errors = [];
     if (!v.name) errors.push('Please enter your name.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) errors.push('Please enter a valid email.');
     if (!v.phone) errors.push('Please enter a phone number.');
-    if (!v.address || !v.city || !v.country) errors.push('Please enter your full delivery address.');
-    if (errors.length) return res.status(400).send(views.checkout(req.cart, { errors, values: v }, res.locals.ctx));
+    const method = shippingMethods.find((m) => m.id === v.shipping);
+    if (!method) errors.push('Please choose a delivery option.');
+    else if (method.id !== config.pickupId && (!v.address || !v.city)) errors.push('Please enter your delivery address and area.');
+    const c = cart.priceCart(cart.readCart(req), catalog, method);
+    if (errors.length) return res.status(400).send(views.checkout(c, { errors, values: v, methods: shippingMethods }, res.locals.ctx));
 
-    const { notes, ...customer } = v;
-    const c = req.cart;
+    const { notes, shipping, ...customer } = v;
+    if (method.id === config.pickupId) Object.assign(customer, { address: '', city: '' });
     const order = await orders.create({
       customer,
       notes,
       items: c.items.map((i) => ({ productId: i.product.id, name: i.product.name, size: i.size, qty: i.qty, price: i.product.price, lineTotal: i.lineTotal })),
       subtotal: c.subtotal,
       shipping: c.shipping,
+      shippingMethod: { id: method.id, name: method.name, price: method.price },
       total: c.total,
       currency: config.currency,
     });

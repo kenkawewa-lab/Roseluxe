@@ -49,18 +49,29 @@ test('cart, checkout and admin order flow', async () => {
 
   const cartHtml = await (await fetch(base + '/cart', { headers: { cookie } })).text();
   assert.match(cartHtml, /Cart <span class="count">3<\/span>/);
-  assert.match(cartHtml, /\$298\.00/); // 120 + 2*89, free shipping over 150
+  assert.match(cartHtml, /Ksh\s*15,500\.00/); // 6500 + 2*4500
+  assert.match(cartHtml, /Chosen at checkout/);
 
-  // Lower the dress to 1: 209, still free shipping.
+  // Lower the dress to 1: 11,000.
   res = await post('/cart/update', { line: '1', qty: '1' }, cookie);
   cookie = cookieOf(res);
 
+  const checkoutHtml = await (await fetch(base + '/checkout', { headers: { cookie } })).text();
+  assert.match(checkoutHtml, /Business Plaza, 3rd Floor, B301/);
+  assert.match(checkoutHtml, /Karen, Ruiru/);
+
   const bad = await post('/checkout', { name: 'Amina' }, cookie);
   assert.strictEqual(bad.status, 400);
+  // Delivery (not pickup) needs an address.
+  const noAddress = await post('/checkout', { name: 'A', email: 'a@example.com', phone: '1', shipping: 'cbd' }, cookie);
+  assert.strictEqual(noAddress.status, 400);
+  assert.match(await noAddress.text(), /delivery address/);
+  const fakeMethod = await post('/checkout', { name: 'A', email: 'a@example.com', phone: '1', shipping: 'free-teleport', address: 'x', city: 'y' }, cookie);
+  assert.strictEqual(fakeMethod.status, 400);
 
   res = await post(
     '/checkout',
-    { name: 'Amina <b>', email: 'a@example.com', phone: '123', address: '1 Rose St', city: 'Nairobi', country: 'Kenya' },
+    { name: 'Amina <b>', email: 'a@example.com', phone: '123', shipping: 'karen', address: '1 Rose St', city: 'Karen' },
     cookie
   );
   assert.strictEqual(res.status, 303);
@@ -70,7 +81,8 @@ test('cart, checkout and admin order flow', async () => {
   const confirmation = await (await fetch(base + link)).text();
   assert.match(confirmation, /Thank you, Amina!/);
   assert.match(confirmation, /Amina &lt;b&gt;/);
-  assert.match(confirmation, /\$209\.00/);
+  assert.match(confirmation, /Ksh\s*11,700\.00/); // 11,000 + 700 delivery to Karen
+  assert.match(confirmation, /Karen, Ruiru/);
   assert.strictEqual((await fetch(base + link.replace(/token=\w+/, 'token=x'))).status, 404);
 
   assert.strictEqual((await fetch(base + '/admin/orders')).status, 401);
@@ -87,4 +99,15 @@ test('tampered cart cookie is ignored', async () => {
   const cookie = 'cart=' + Buffer.from(JSON.stringify([['satin-wrap-dress', 'M', -5], ['fake', 'M', 1]])).toString('base64url');
   const html = await (await fetch(base + '/cart', { headers: { cookie } })).text();
   assert.match(html, /Your cart is empty/);
+});
+
+test('store pickup is free and needs no address', async () => {
+  const res = await post('/cart/add', { productId: 'classic-white-sneakers', size: '40', qty: '1' });
+  const cookie = cookieOf(res);
+  const done = await post('/checkout', { name: 'Wanjiru', email: 'w@example.com', phone: '0700', shipping: 'pickup' }, cookie);
+  assert.strictEqual(done.status, 303);
+  const html = await (await fetch(base + done.headers.get('location'))).text();
+  assert.match(html, /Pick up from our store/);
+  assert.match(html, /data-shipping>Free/);
+  assert.match(html, /data-total>Ksh\s*3,000\.00/);
 });

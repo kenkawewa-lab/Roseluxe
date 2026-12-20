@@ -6,7 +6,8 @@ Online store for clothes and shoes.
 
 - **Shop**: home page with featured items, Clothes and Shoes categories, filters by type (Dresses, Boots, ...) and price sorting.
 - **Product pages** with size picker and quantity.
-- **Cart** kept in a cookie (prices always come from the catalog on the server), with free shipping over a set amount.
+- **Cart** kept in a cookie (prices always come from the catalog on the server), with delivery chosen at checkout.
+- **Delivery options** with their prices are in `data/shipping.json`: free pickup at Business Plaza, 3rd Floor, B301, and delivery zones across Nairobi and Kenya. Edit that file to change a zone or price. The shopper picks one at checkout, and pickup needs no address.
 - **Checkout** that saves the order with contact and delivery details. The customer gets an order number (e.g. `RL-1001`) and a private link to check its status. Online payment is not connected yet: the checkout tells customers you will contact them to confirm payment.
 - **Admin** at `/admin/orders`: list orders, filter by status, open an order and change its status (New, Paid, Shipped, Delivered, Cancelled).
 
@@ -16,7 +17,7 @@ Products are in `data/products.json`. Each has an `id`, `name`, `category` (`clo
 
 ## Settings
 
-Environment variables: `ADMIN_PASSWORD` (required for admin), `PORT` (default 3000), `CURRENCY` (default `USD`), `LOCALE` (default `en-US`), `SHIPPING_FEE` (default 8), `FREE_SHIPPING_OVER` (default 150), `DATA_DIR` (where orders are saved when not using Vercel Blob, default `storage/`), `BLOB_READ_WRITE_TOKEN` (set automatically on Vercel when a Blob store is connected; orders are then saved there).
+Environment variables: `ADMIN_PASSWORD` (required for admin), `PORT` (default 3000), `CURRENCY` (default `KES`), `LOCALE` (default `en-KE`), `DATA_DIR` (where orders are saved when not using Vercel Blob, default `storage/`), `BLOB_READ_WRITE_TOKEN` (set automatically on Vercel when a Blob store is connected; orders are then saved there).
 
 ## Run it
 

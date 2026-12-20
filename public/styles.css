@@ -94,6 +94,15 @@ table { border-collapse: collapse; width: 100%; background: #fff; }
 .badge-delivered { background: #e1f3e6; }
 .badge-cancelled { background: #eee; }
 
+.ship-options { border: 1px solid var(--line); border-radius: 8px; padding: 6px; margin: 0; max-height: 420px; overflow-y: auto; background: #fff; }
+.ship-options legend { padding: 0 6px; font-size: .9rem; }
+.form .ship-option { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; padding: 8px; border-radius: 6px; cursor: pointer; }
+.ship-option:hover { background: #fbeff2; }
+.ship-option:has(input:checked) { background: #fbe3e9; }
+.ship-option input { margin-top: 4px; }
+.ship-price { white-space: nowrap; font-weight: bold; }
+.address[hidden] { display: none; }
+
 @media (max-width: 720px) {
   .site-header { flex-direction: column; gap: 8px; }
   .site-header nav a { margin: 0 8px; }
