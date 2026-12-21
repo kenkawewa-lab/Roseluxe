@@ -26,12 +26,16 @@ const cookieOf = (res) => res.headers.get('set-cookie')?.split(';')[0];
 test('home, categories and product pages render', async () => {
   assert.match(await (await fetch(base + '/')).text(), /Featured/);
   const shoes = await (await fetch(base + '/shop/shoes?sort=price-asc')).text();
-  assert.match(shoes, /Leather Ankle Boots/);
+  assert.match(shoes, /Black fur boots/);
+  assert.match(shoes, /src="\/images\/shoes\/thumbs\/11-black-fur-boots\.jpg"/);
   assert.doesNotMatch(shoes, /Satin Wrap Dress/);
-  assert.ok(shoes.indexOf('Classic White Sneakers') < shoes.indexOf('Leather Ankle Boots'), 'sorted by price');
+  assert.ok(shoes.indexOf('Red sneakers') < shoes.indexOf('Black fur boots'), 'sorted by price');
   const boots = await (await fetch(base + '/shop/shoes?type=Boots')).text();
   assert.doesNotMatch(boots, /Sneakers<\/h3>/);
   assert.match(await (await fetch(base + '/product/satin-wrap-dress')).text(), /Add to cart/);
+  const flats = await (await fetch(base + '/product/black-bow-ballet-flats')).text();
+  assert.match(flats, /09-black-bow-ballet-flats-top\.webp/); // second view in the gallery
+  assert.strictEqual((await fetch(base + '/images/shoes/01-red-sneakers.webp')).status, 200);
   assert.strictEqual((await fetch(base + '/product/nope')).status, 404);
   assert.strictEqual((await fetch(base + '/shop/hats')).status, 404);
 });
@@ -42,17 +46,17 @@ test('add to cart needs a valid size', async () => {
 });
 
 test('cart, checkout and admin order flow', async () => {
-  let res = await post('/cart/add', { productId: 'leather-ankle-boots', size: '38', qty: '1' });
+  let res = await post('/cart/add', { productId: 'black-fur-boots', size: '38', qty: '1' });
   let cookie = cookieOf(res);
   res = await post('/cart/add', { productId: 'satin-wrap-dress', size: 'M', qty: '2' }, cookie);
   cookie = cookieOf(res);
 
   const cartHtml = await (await fetch(base + '/cart', { headers: { cookie } })).text();
   assert.match(cartHtml, /Cart <span class="count">3<\/span>/);
-  assert.match(cartHtml, /Ksh\s*15,500\.00/); // 6500 + 2*4500
+  assert.match(cartHtml, /Ksh\s*13,500\.00/); // 4500 + 2*4500
   assert.match(cartHtml, /Chosen at checkout/);
 
-  // Lower the dress to 1: 11,000.
+  // Lower the dress to 1: 9,000.
   res = await post('/cart/update', { line: '1', qty: '1' }, cookie);
   cookie = cookieOf(res);
 
@@ -81,7 +85,7 @@ test('cart, checkout and admin order flow', async () => {
   const confirmation = await (await fetch(base + link)).text();
   assert.match(confirmation, /Thank you, Amina!/);
   assert.match(confirmation, /Amina &lt;b&gt;/);
-  assert.match(confirmation, /Ksh\s*11,700\.00/); // 11,000 + 700 delivery to Karen
+  assert.match(confirmation, /Ksh\s*9,700\.00/); // 9,000 + 700 delivery to Karen
   assert.match(confirmation, /Karen, Ruiru/);
   assert.strictEqual((await fetch(base + link.replace(/token=\w+/, 'token=x'))).status, 404);
 
@@ -102,12 +106,12 @@ test('tampered cart cookie is ignored', async () => {
 });
 
 test('store pickup is free and needs no address', async () => {
-  const res = await post('/cart/add', { productId: 'classic-white-sneakers', size: '40', qty: '1' });
+  const res = await post('/cart/add', { productId: 'red-sneakers', size: '40', qty: '1' });
   const cookie = cookieOf(res);
   const done = await post('/checkout', { name: 'Wanjiru', email: 'w@example.com', phone: '0700', shipping: 'pickup' }, cookie);
   assert.strictEqual(done.status, 303);
   const html = await (await fetch(base + done.headers.get('location'))).text();
   assert.match(html, /Pick up from our store/);
   assert.match(html, /data-shipping>Free/);
-  assert.match(html, /data-total>Ksh\s*3,000\.00/);
+  assert.match(html, /data-total>Ksh\s*3,500\.00/);
 });
