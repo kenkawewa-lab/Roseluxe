@@ -1,5 +1,363 @@
 [
   {
+    "id": "red-sneakers",
+    "name": "Red sneakers",
+    "category": "shoes",
+    "type": "Sneakers",
+    "price": 3500,
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "description": "Red low-top sneakers with white laces and white side stripes.",
+    "image": "/images/shoes/01-red-sneakers.webp",
+    "thumb": "/images/shoes/thumbs/01-red-sneakers.jpg",
+    "alt": "Pair of red low-top sneakers with white laces and white side stripes, on a white studio background",
+    "images": [
+      {
+        "src": "/images/shoes/01-red-sneakers.webp",
+        "alt": "Pair of red low-top sneakers with white laces and white side stripes, on a white studio background"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "multicolour-beaded-sandals",
+    "name": "Multicolour beaded sandals",
+    "category": "shoes",
+    "type": "Sandals",
+    "price": 2500,
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "description": "Multicolour patterned sandals with beaded ankle ties and brown soles.",
+    "image": "/images/shoes/02-multicolour-beaded-sandals.webp",
+    "thumb": "/images/shoes/thumbs/02-multicolour-beaded-sandals.jpg",
+    "alt": "Single multicolour patterned sandal with beaded ankle ties and a brown sole, on a white studio background",
+    "images": [
+      {
+        "src": "/images/shoes/02-multicolour-beaded-sandals.webp",
+        "alt": "Single multicolour patterned sandal with beaded ankle ties and a brown sole, on a white studio background"
+      }
+    ]
+  },
+  {
+    "id": "white-velcro-sandals",
+    "name": "White velcro sandals",
+    "category": "shoes",
+    "type": "Sandals",
+    "price": 2500,
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "description": "White velcro-strap sandals with brown footbeds and red Dot lettering on the side.",
+    "image": "/images/shoes/03-white-velcro-sandals.webp",
+    "thumb": "/images/shoes/thumbs/03-white-velcro-sandals.jpg",
+    "alt": "Pair of white velcro-strap sandals with brown footbeds and red Dot lettering on the side, on a white studio background",
+    "images": [
+      {
+        "src": "/images/shoes/03-white-velcro-sandals.webp",
+        "alt": "Pair of white velcro-strap sandals with brown footbeds and red Dot lettering on the side, on a white studio background"
+      }
+    ]
+  },
+  {
+    "id": "cream-h-slide-sandals",
+    "name": "Cream H-slide sandals",
+    "category": "shoes",
+    "type": "Sandals",
+    "price": 2500,
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "description": "Cream H-strap slide sandals with tan footbeds.",
+    "image": "/images/shoes/04-cream-h-slide-sandals.webp",
+    "thumb": "/images/shoes/thumbs/04-cream-h-slide-sandals.jpg",
+    "alt": "Pair of cream H-strap slide sandals with tan footbeds, on a white studio background",
+    "images": [
+      {
+        "src": "/images/shoes/04-cream-h-slide-sandals.webp",
+        "alt": "Pair of cream H-strap slide sandals with tan footbeds, on a white studio background"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "white-h-slide-sandals",
+    "name": "White H-slide sandals",
+    "category": "shoes",
+    "type": "Sandals",
+    "price": 2500,
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "description": "White H-strap slide sandals.",
+    "image": "/images/shoes/05-white-h-slide-sandals.webp",
+    "thumb": "/images/shoes/thumbs/05-white-h-slide-sandals.jpg",
+    "alt": "Pair of white H-strap slide sandals on a white studio background",
+    "images": [
+      {
+        "src": "/images/shoes/05-white-h-slide-sandals.webp",
+        "alt": "Pair of white H-strap slide sandals on a white studio background"
+      }
+    ]
+  },
+  {
+    "id": "taupe-buckle-sandals",
+    "name": "Taupe buckle sandals",
+    "category": "shoes",
+    "type": "Sandals",
+    "price": 2500,
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "description": "Taupe sandals with two brass-tone buckles and tan footbeds.",
+    "image": "/images/shoes/06-taupe-buckle-sandals.webp",
+    "thumb": "/images/shoes/thumbs/06-taupe-buckle-sandals.jpg",
+    "alt": "Pair of taupe sandals with two brass-tone buckles and tan footbeds, on a white studio background",
+    "images": [
+      {
+        "src": "/images/shoes/06-taupe-buckle-sandals.webp",
+        "alt": "Pair of taupe sandals with two brass-tone buckles and tan footbeds, on a white studio background"
+      }
+    ]
+  },
+  {
+    "id": "black-bow-ballet-flats",
+    "name": "Black bow ballet flats",
+    "category": "shoes",
+    "type": "Flats",
+    "price": 2800,
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "description": "Black ballet flats with bow details.",
+    "image": "/images/shoes/07-black-bow-ballet-flats.webp",
+    "thumb": "/images/shoes/thumbs/07-black-bow-ballet-flats.jpg",
+    "alt": "Pair of black ballet flats with bow details on a white studio background",
+    "images": [
+      {
+        "src": "/images/shoes/07-black-bow-ballet-flats.webp",
+        "alt": "Pair of black ballet flats with bow details on a white studio background"
+      },
+      {
+        "src": "/images/shoes/09-black-bow-ballet-flats-top.webp",
+        "alt": "Pair of black ballet flats with bow details seen from above on a white studio background"
+      }
+    ]
+  },
+  {
+    "id": "black-white-chunky-sneakers",
+    "name": "Black and white chunky sneakers",
+    "category": "shoes",
+    "type": "Sneakers",
+    "price": 3500,
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "description": "Black and white chunky sneakers with black laces.",
+    "image": "/images/shoes/08-black-white-chunky-sneakers.webp",
+    "thumb": "/images/shoes/thumbs/08-black-white-chunky-sneakers.jpg",
+    "alt": "Pair of black and white chunky sneakers with black laces on a white studio background",
+    "images": [
+      {
+        "src": "/images/shoes/08-black-white-chunky-sneakers.webp",
+        "alt": "Pair of black and white chunky sneakers with black laces on a white studio background"
+      }
+    ]
+  },
+  {
+    "id": "red-h-slide-sandals",
+    "name": "Red H-slide sandals",
+    "category": "shoes",
+    "type": "Sandals",
+    "price": 2500,
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "description": "Red H-strap slide sandals with white edge stitching.",
+    "image": "/images/shoes/10-red-h-slide-sandals.webp",
+    "thumb": "/images/shoes/thumbs/10-red-h-slide-sandals.jpg",
+    "alt": "Pair of red H-strap slide sandals with white edge stitching on a white studio background",
+    "images": [
+      {
+        "src": "/images/shoes/10-red-h-slide-sandals.webp",
+        "alt": "Pair of red H-strap slide sandals with white edge stitching on a white studio background"
+      }
+    ]
+  },
+  {
+    "id": "black-fur-boots",
+    "name": "Black fur boots",
+    "category": "shoes",
+    "type": "Boots",
+    "price": 4500,
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "description": "Black faux-fur winter boots with fur cuffs, laces and chunky soles.",
+    "image": "/images/shoes/11-black-fur-boots.webp",
+    "thumb": "/images/shoes/thumbs/11-black-fur-boots.jpg",
+    "alt": "Pair of black faux-fur winter boots with fur cuffs, laces and chunky soles on a white studio background",
+    "images": [
+      {
+        "src": "/images/shoes/11-black-fur-boots.webp",
+        "alt": "Pair of black faux-fur winter boots with fur cuffs, laces and chunky soles on a white studio background"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "brown-cutout-slide-sandals",
+    "name": "Brown cutout slide sandals",
+    "category": "shoes",
+    "type": "Sandals",
+    "price": 2500,
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "description": "Brown cutout slide sandals with gold lettering and tan footbeds.",
+    "image": "/images/shoes/12-brown-cutout-slide-sandals.webp",
+    "thumb": "/images/shoes/thumbs/12-brown-cutout-slide-sandals.jpg",
+    "alt": "Pair of brown cutout slide sandals with gold lettering and tan footbeds on a white studio background",
+    "images": [
+      {
+        "src": "/images/shoes/12-brown-cutout-slide-sandals.webp",
+        "alt": "Pair of brown cutout slide sandals with gold lettering and tan footbeds on a white studio background"
+      }
+    ]
+  },
+  {
+    "id": "white-butterfly-laceup-heels",
+    "name": "White butterfly lace-up heels",
+    "category": "shoes",
+    "type": "Heels",
+    "price": 3800,
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "description": "White lace-up heels with sheer iridescent butterfly details.",
+    "image": "/images/shoes/17-white-butterfly-laceup-heels.webp",
+    "thumb": "/images/shoes/thumbs/17-white-butterfly-laceup-heels.jpg",
+    "alt": "Pair of white lace-up heels with sheer iridescent butterfly details, on a white studio background",
+    "images": [
+      {
+        "src": "/images/shoes/17-white-butterfly-laceup-heels.webp",
+        "alt": "Pair of white lace-up heels with sheer iridescent butterfly details, on a white studio background"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "black-rhinestone-laceup-flats",
+    "name": "Black rhinestone lace-up flats",
+    "category": "shoes",
+    "type": "Flats",
+    "price": 2800,
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "description": "Black flats covered in clear rhinestones with black lace-up straps.",
+    "image": "/images/shoes/18-black-rhinestone-laceup-flats.webp",
+    "thumb": "/images/shoes/thumbs/18-black-rhinestone-laceup-flats.jpg",
+    "alt": "Pair of black flats covered in clear rhinestones with black lace-up straps, on a white studio background",
+    "images": [
+      {
+        "src": "/images/shoes/18-black-rhinestone-laceup-flats.webp",
+        "alt": "Pair of black flats covered in clear rhinestones with black lace-up straps, on a white studio background"
+      }
+    ]
+  },
+  {
+    "id": "black-knee-high-boots",
+    "name": "Black knee-high boots",
+    "category": "shoes",
+    "type": "Boots",
+    "price": 4500,
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "description": "Black knee-high boots with a small metal clasp detail.",
+    "image": "/images/shoes/21-black-knee-high-boots.webp",
+    "thumb": "/images/shoes/thumbs/21-black-knee-high-boots.jpg",
+    "alt": "Pair of black knee-high boots with a small metal clasp detail, worn, on a white studio background",
+    "images": [
+      {
+        "src": "/images/shoes/21-black-knee-high-boots.webp",
+        "alt": "Pair of black knee-high boots with a small metal clasp detail, worn, on a white studio background"
+      }
+    ]
+  },
+  {
     "id": "satin-wrap-dress",
     "name": "Satin Wrap Dress",
     "category": "clothes",
@@ -60,79 +418,6 @@
       "L"
     ],
     "description": "A cosy ribbed cardigan to layer over everything.",
-    "image": ""
-  },
-  {
-    "id": "leather-ankle-boots",
-    "name": "Leather Ankle Boots",
-    "category": "shoes",
-    "type": "Boots",
-    "price": 6500,
-    "sizes": [
-      "36",
-      "37",
-      "38",
-      "39",
-      "40",
-      "41"
-    ],
-    "description": "Genuine leather ankle boots with a stacked block heel and side zip.",
-    "image": "",
-    "featured": true
-  },
-  {
-    "id": "strappy-block-heels",
-    "name": "Strappy Block Heels",
-    "category": "shoes",
-    "type": "Heels",
-    "price": 3800,
-    "sizes": [
-      "36",
-      "37",
-      "38",
-      "39",
-      "40"
-    ],
-    "description": "Elegant strappy sandals on a comfortable block heel.",
-    "image": ""
-  },
-  {
-    "id": "classic-white-sneakers",
-    "name": "Classic White Sneakers",
-    "category": "shoes",
-    "type": "Sneakers",
-    "price": 3000,
-    "sizes": [
-      "36",
-      "37",
-      "38",
-      "39",
-      "40",
-      "41",
-      "42",
-      "43",
-      "44"
-    ],
-    "description": "Clean minimal sneakers that go with everything.",
-    "image": "",
-    "featured": true
-  },
-  {
-    "id": "suede-loafers",
-    "name": "Suede Loafers",
-    "category": "shoes",
-    "type": "Flats",
-    "price": 4200,
-    "sizes": [
-      "38",
-      "39",
-      "40",
-      "41",
-      "42",
-      "43",
-      "44"
-    ],
-    "description": "Soft suede penny loafers with a cushioned insole.",
     "image": ""
   }
 ]

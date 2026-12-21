@@ -13,7 +13,7 @@ Online store for clothes and shoes.
 
 ## Adding products and photos
 
-Products are in `data/products.json`. Each has an `id`, `name`, `category` (`clothes` or `shoes`), `type`, `price`, `sizes`, `description` and `image`. Put photos in `public/images/` and set `image` to e.g. `/images/satin-wrap-dress.jpg`. Products without a photo show a "Photo coming soon" placeholder. Set `"featured": true` to show a product on the home page. Restart the server after editing.
+Products are in `data/products.json`. Each has an `id`, `name`, `category` (`clothes` or `shoes`), `type`, `price`, `sizes`, `description`, `image` (large photo), `thumb` (small photo for the shop grid and cart), `alt` (photo description) and optionally `images` (extra views shown on the product page). Shoe photos are in `public/images/shoes/` (1200px WebP) and `public/images/shoes/thumbs/` (600px JPG). Products without a photo show a "Photo coming soon" placeholder. Set `"featured": true` to show a product on the home page. Restart the server after editing.
 
 ## Settings
 
